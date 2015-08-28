@@ -49,3 +49,21 @@ As the **StoredProcedureBase** expects two type parameters so we must provide a 
     {
     }
 
+So we could define our class that represent this stored procedure as follows:
+
+    internal class MostBasicStoredProcedure
+        : StoredProcedureBase<NullStoredProcedureResult, NullStoredProcedureParameters>
+    {
+        public MostBasicStoredProcedure()
+            : base(new NullStoredProcedureParameters())
+        {
+        }
+    }
+
+But this is a bit cumbersome for such a basic stored procedure, so the framework provides another base class **NoParametersNoReturnTypeStoredProcedureBase** which our stored procedure class can inherit from making our code more succinct.
+
+    internal class MostBasicStoredProcedure
+        : NoParametersNoReturnTypeStoredProcedureBase
+    {
+        
+    }
