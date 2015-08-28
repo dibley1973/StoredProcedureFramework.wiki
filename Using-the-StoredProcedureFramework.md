@@ -1,6 +1,7 @@
 # Using the StoredProcedureFramework
 
 ## Representing Stored Procedures in Code
+(All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
 
 ### General Rules
 To represent a Stored Procedure in the StoredProcedureFramework we need to create a **P**lain **O**ld **C**LR **O**bject class for. The stored procedure class must inherit from the **StoredProcedureBase** base class which exists in the **Dibware.StoredProcedureFramework** namespace of the framework. The **StoredProcedureBase** base class demands two type parameters; **TReturn** and **TParameters**. 
@@ -21,4 +22,30 @@ The third constructor option takes a the schema name, the procedure name and the
 
 
 ### The most basic type of stored procedure
-The most basic type of stored procedure has no parameters and returns no result.
+The most basic type of stored procedure is one that has no parameters and returns no result. for example a stored procedure that just perform an action like purging some history, but does not take a parameter as it loads information from a configuration table and performs its action based upon that. 
+
+    CREATE PROCEDURE dbo.MostBasicStoredProcedure
+    AS
+    BEGIN
+        -- Does some function here...
+    END
+
+As the **StoredProcedureBase** expects two type parameters so we must provide a class for each, the framework provides to concrete classes that can be used when there is not return type and or no parameter type. These both exist in the **Dibware.StoredProcedureFramework** namespace and are:
+#### NullStoredProcedureParameters
+    /// <summary>
+    /// An object that represents the absence of parameters
+    /// for a stored procedure
+    /// </summary>
+    public class NullStoredProcedureParameters
+    {
+    }
+
+#### NullStoredProcedureResult
+    /// <summary>
+    /// An object that represents the absence of an 
+    /// expected result from a stored procedure
+    /// </summary>
+    public class NullStoredProcedureResult
+    {
+    }
+
