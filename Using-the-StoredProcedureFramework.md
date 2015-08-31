@@ -109,3 +109,33 @@ As this is a common stored procedure scenario the framework also contains anothe
         : NoParametersStoredProcedureBase<StoredProcedureWithoutParametersReturntype>
     {
     }
+
+### A Stored Procedure with Parameters but without a Return Type
+The next stored procedure in complexity is a procedure that takes a parameter but does not return a result set. For example a **DeleteById** stored procedure. So taking the example stored procedure below which deletes a record from the Blah table based upon the Id.
+
+    CREATE PROCEDURE dbo.StoredProcedureWithParametersButNoReturn
+        @Id  INT
+    AS
+    BEGIN
+        DELETE FROM dbo.Blah WHERE Id = @Id;
+    END
+
+First we need to define a class which represents the parameters for the stored procedure.
+
+    internal class StoredProcedureWithParametersButNoReturnParameters
+    {
+        int Id { get; set; }
+    }
+
+The we can define the class which will represent the stored procedure and will use the parameters type define above as the **TParameters** type parameter.
+
+    internal class StoredProcedureWithParametersButNoReturn
+        : StoredProcedureBase<NullStoredProcedureResult, StoredProcedureWithParametersButNoReturnParameters>
+    {
+        public StoredProcedureWithParametersButNoReturn(StoredProcedureWithParametersButNoReturnParameters parameters)
+            : base(parameters)
+        {
+        }
+    }
+
+You will notice that we have to define the **TReturn** type parameter as **NullStoredProcedureResult** as no results are expected to be returned form the stored procedure when it is called. We also now need a constructor which takes a parameters argument of StoredProcedureWithParametersButNoReturnParameters. This just passes straight through to the base class which handles construction tasks.
