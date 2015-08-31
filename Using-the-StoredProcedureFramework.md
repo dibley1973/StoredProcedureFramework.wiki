@@ -92,7 +92,7 @@ For this procedure we need to define a class that will represent a row of data i
         string Name { get; set; }
     }
 
-We now need to define a class which represents the stored procedure it self. First we will define the class the verbose way, in which we will define the return type **StoredProcedureWithoutParametersReturntype** as the **TReturn** type parameter and the lack of parameters for the stored procedure using the **NullStoredProcedureParameters** class as the **TParameters** type parameter.
+We now need to define a class which represents the stored procedure it self. First we will define the class the verbose way, in which we will define the return type **StoredProcedureWithoutParametersReturntype** in the **TReturn** type parameter and the lack of parameters for the stored procedure using the **NullStoredProcedureParameters** class in the **TParameters** type parameter.
 
     internal class StoredProcedureWithoutParameters
         : StoredProcedureBase<StoredProcedureWithoutParametersReturntype, NullStoredProcedureParameters>
@@ -101,4 +101,11 @@ We now need to define a class which represents the stored procedure it self. Fir
             : base(new NullStoredProcedureParameters())
         {
         }
+    }
+
+As this is a common stored procedure scenario the framework also contains another base class to make definition of this kind of stored procedure less verbose. This base class is the **NoParametersStoredProcedureBase**
+
+    internal class StoredProcedureWithoutParameters
+        : NoParametersStoredProcedureBase<StoredProcedureWithoutParametersReturntype>
+    {
     }
