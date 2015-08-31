@@ -67,3 +67,38 @@ But this is a bit cumbersome for such a basic stored procedure, so the framework
     {
         
     }
+
+### A Stored Procedure without Parameters
+The next stored procedure to look at is one which returns a result but does not have any parameters. This would typically be used for your "GetAll_X" type of stored procedure, for example:
+
+    CREATE PROCEDURE dbo.StoredProcedureWithoutParameters
+    AS
+    BEGIN
+        SELECT * FROM dbo.Blah;
+    END
+
+Which selects ALL records from the "Blah" table in the "dbo" schema.
+
+    CREATE TABLE Blah (
+        [Id]    INT    
+    ,   [Name]  VARCHAR(50)
+    )
+
+For this procedure we need to define a class that will represent a row of data in our results. We need a property in this class to match the name and data type of each of the fields in the row of the results returned from the "StoredProcedureWithoutParameters" stored procedure
+
+    internal class StoredProcedureWithoutParametersReturntype
+    {
+        int Id { get; set; }
+        string Name { get; set; }
+    }
+
+We now need to define a class which represents the stored procedure it self. First we will define the class the verbose way, in which we will define the return type **StoredProcedureWithoutParametersReturntype** as the **TReturn** type parameter and the lack of parameters for the stored procedure using the **NullStoredProcedureParameters** class as the **TParameters** type parameter.
+
+    internal class StoredProcedureWithoutParameters
+        : StoredProcedureBase<StoredProcedureWithoutParametersReturntype, NullStoredProcedureParameters>
+    {
+        public StoredProcedureWithoutParameters()
+            : base(new NullStoredProcedureParameters())
+        {
+        }
+    }
