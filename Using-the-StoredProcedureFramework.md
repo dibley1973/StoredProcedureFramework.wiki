@@ -153,3 +153,6 @@ The framework lets us short cut the definition slightly by omitting the **NullSt
 
 We do still need the constructor as the parameters will hold the actual values we wish to pass to the stored procedure in the database.
 
+This now brings us on nicely to the "normal" and probably the most common type of stored procedure; one that takes parameters and returns a result set.
+
+## TBC...
