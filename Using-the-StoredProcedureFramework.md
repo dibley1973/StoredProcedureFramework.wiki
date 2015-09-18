@@ -203,5 +203,9 @@ Once we have those we can define a class that represents the stored procedure.
         }
     }
 
+You will see the class inherits from the "StoredProcedureBase" and uses the return type and parameters classes defined above as the type parameters. At very least we need to provide a "pass-through" constructor with a argument which is of the same type as "NormalStoredProcedureParameters" class. We now now look at how we go about calling the procedure.
+
+
+
 
 ## TBC...
