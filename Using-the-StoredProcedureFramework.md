@@ -236,6 +236,9 @@ So for the purpose of the examples we will call the extension method on the DbCo
             Assert.AreEqual(expectedActive, result.Active);
         }
 
+So reading down through the test we can see first we are setting up our expected result (based upon what we know the stored procedure _SHOULD_ return). We then need to instantiate and populate a parameters object. We can then use the parameters object to instantiate our stored procedure giving us everything set up and ready to go.
+
+The Context in this test inherits from an entity Framework **DbContext** so I can execute the stored procedure by calling **Context.ExecuteStoredProcedure(...)** passing in the instantiated stored procedure object. This will return a list of results, which in this case we know will be a single record so can use LinQ to provide the this.
 
 
 ## TBC...
