@@ -155,4 +155,53 @@ We do still need the constructor as the parameters will hold the actual values w
 
 This now brings us on nicely to the "normal" and probably the most common type of stored procedure; one that takes parameters and returns a result set.
 
+### A "Normal" Stored procedure ###
+This represents what I consider to be the bread-and-butter of stored procedures; a procedure that has only input parameters, and returns a single result set. It might be the "GetMeSomethingById" type of stored procedure. So below is our stored procedure.
+
+    CREATE PROCEDURE dbo.NormalStoredProcedure
+        @Id  INT
+    AS
+    BEGIN
+        SELECT 
+            Id
+        ,   Name
+        ,   Active
+        FROM 
+            dbo.Blah
+        WHERE 
+            Id = @Id;
+    END
+
+We need a class that represents the parameters...
+
+    internal class NormalStoredProcedureParameters
+    {
+        public int Id { get; set; }
+    }
+
+...and a class that represents the row we will return.
+
+    internal class NormalStoredProcedureReturnType
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public bool Active { get; set; }
+    }
+
+Once we have those we can define a class that represents the stored procedure.
+
+    /// <summary>
+    /// Represents a "normal" stored procedure which has parameters and returns
+    /// a single result set
+    /// </summary>
+    internal class NormalStoredProcedure
+        : StoredProcedureBase<NormalStoredProcedureReturnType, NormalStoredProcedureParameters>
+    {
+        public NormalStoredProcedure(NormalStoredProcedureParameters parameters)
+            : base(parameters)
+        {
+        }
+    }
+
+
 ## TBC...
