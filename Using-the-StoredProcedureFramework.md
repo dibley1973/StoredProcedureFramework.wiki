@@ -1,6 +1,6 @@
 # Using the StoredProcedureFramework
 
-## Representing Stored Procedures in Code
+## Representing Stored Procedures in Code ##
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
 
 ### General Rules
@@ -203,7 +203,15 @@ Once we have those we can define a class that represents the stored procedure.
         }
     }
 
-You will see the class inherits from the "StoredProcedureBase" and uses the return type and parameters classes defined above as the type parameters. At very least we need to provide a "pass-through" constructor with a argument which is of the same type as "NormalStoredProcedureParameters" class. We now now look at how we go about calling the procedure.
+You will see the class inherits from the "StoredProcedureBase" and uses the return type and parameters classes defined above as the type parameters. At very least we need to provide a "pass-through" constructor with a argument which is of the same type as "NormalStoredProcedureParameters" class. 
+
+Now we have created classes to represent the most common types of stored procedures lets now look at how we go about calling these procedures.
+
+## Calling the Stored Procedures from Code ##
+
+The framework provides extension methods which can be used to call the stored procedures on three key .Net data access objects. **SqlConnection**, **DbConnection** and also **DbContext**.  The extension methods for **SqlConnection**, **DbConnection** can be found in the main **Dibware.StoredProcedureFramework** assembly, but for the **DbContext** extensions there is a separate assembly, **Dibware.StoredProcedureFrameworkForEF**. This is to prevent the need for a dependency on **Entity Framework** in the main assembly and hence extra bloat. If your project does not have **Entity Framework** or you are not using the **DbContext** extensions then you don't need a reference to **Dibware.StoredProcedureFrameworkForEF** to call the procedures. 
+
+Regardless of whether you are using **Entity Framework**or not you will _always _ need a reference to the main **Dibware.StoredProcedureFramework** assembly!
 
 
 
