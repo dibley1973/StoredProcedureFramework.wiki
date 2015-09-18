@@ -1,6 +1,6 @@
 # Using the StoredProcedureFramework
 
-## Representing Stored Procedures in Code ##
+## Representing Stored Procedures in Code
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
 
 ### General Rules
@@ -163,19 +163,16 @@ This represents what I consider to be the bread-and-butter of stored procedures;
     AS
     BEGIN
         SELECT 
-            Id
-        ,   Name
-        ,   Active
-        FROM 
-            dbo.Blah
-        WHERE 
-            Id = @Id;
+            @Id AS Id
+        ,   'Dave' AS Name
+        ,   CAST(1 AS BIT) AS Active
     END
 
-We need a class that represents the parameters...
+We need a class that represents the parameters. The default parameter data type is a string / varchar combination. So for our procedure which uses an integer, we need to explicitly state the parameter type is an integer **SqlDBType** and we can do this using the **ParameterDbType** attribute.
 
     internal class NormalStoredProcedureParameters
     {
+        [ParameterDbType(SqlDbType.Int)]
         public int Id { get; set; }
     }
 
@@ -207,12 +204,37 @@ You will see the class inherits from the "StoredProcedureBase" and uses the retu
 
 Now we have created classes to represent the most common types of stored procedures lets now look at how we go about calling these procedures.
 
-## Calling the Stored Procedures from Code ##
+## Calling the Stored Procedures from Code
 
 The framework provides extension methods which can be used to call the stored procedures on three key .Net data access objects. **SqlConnection**, **DbConnection** and also **DbContext**.  The extension methods for **SqlConnection**, **DbConnection** can be found in the main **Dibware.StoredProcedureFramework** assembly, but for the **DbContext** extensions there is a separate assembly, **Dibware.StoredProcedureFrameworkForEF**. This is to prevent the need for a dependency on **Entity Framework** in the main assembly and hence extra bloat. If your project does not have **Entity Framework** or you are not using the **DbContext** extensions then you don't need a reference to **Dibware.StoredProcedureFrameworkForEF** to call the procedures. 
 
 Regardless of whether you are using **Entity Framework**or not you will _always _ need a reference to the main **Dibware.StoredProcedureFramework** assembly!
 
+So for the purpose of the examples we will call the extension method on the DbContext object, but the code is basically the same when called on the **SqlConnection** or the **DbConnection**.
+
+        [TestMethod]
+        public void NullValueParameterProcedure_WithNullableParamatersAndReturnType_ReturnsCorrectValues()
+        {
+            // ARRANGE  
+            const int expectedId = 10;
+            const string expectedName = @"Dave";
+            const bool expectedActive = true;
+
+            var parameters = new NormalStoredProcedureParameters
+            {
+                Id = expectedId
+            };
+            var procedure = new NormalStoredProcedure(parameters);
+            
+            // ACT
+            var results = Context.ExecuteStoredProcedure(procedure);
+            var result = results.First();
+
+            // ASSERT
+            Assert.AreEqual(expectedId, result.Id);
+            Assert.AreEqual(expectedName, result.Name);
+            Assert.AreEqual(expectedActive, result.Active);
+        }
 
 
 
