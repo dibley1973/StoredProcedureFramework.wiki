@@ -241,4 +241,36 @@ So reading down through the test we can see first we are setting up our expected
 The Context in this test inherits from an entity Framework **DbContext** so I can execute the stored procedure by calling **Context.ExecuteStoredProcedure(...)** passing in the instantiated stored procedure object. This will return a list of results, which in this case we know will be a single record so can use LinQ to provide the this.
 
 
+## Calling the Stored Procedures from Code using SqlConnectionExtensions
+In addition to using the DbContext extension methods we can also call stored procedures using SqlConnection extension methods. And example of calling a basic stored procedure using just a SqlConnection is shown below.
+
+        [TestMethod]
+        public void NormalStoredProcedure_WhenCalledOnSqlConnection_ReturnsCorrectValues()
+        {
+            // ARRANGE  
+            const int expectedId = 10;
+            const string expectedName = @"Dave";
+            const bool expectedActive = true;
+
+            var parameters = new NormalStoredProcedureParameters
+            {
+                Id = expectedId
+            };
+            List<NormalStoredProcedureReturnType> results;
+            var procedure = new NormalStoredProcedure(parameters);
+            var connectionString = ConfigurationManager.ConnectionStrings["IntegrationTestConnection"].ConnectionString;
+
+            // ACT
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                connection.Open();
+                results = connection.ExecuteStoredProcedure(procedure);
+            }
+            var result = results.First();
+
+            // ASSERT
+            Assert.AreEqual(expectedId, result.Id);
+            Assert.AreEqual(expectedName, result.Name);
+            Assert.AreEqual(expectedActive, result.Active);
+        }
 ## TBC...
