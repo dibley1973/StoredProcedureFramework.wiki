@@ -4,22 +4,61 @@
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
 
 ### General Rules
-To represent a Stored Procedure in the StoredProcedureFramework we need to create a **P**lain **O**ld **C**LR **O**bject class for. The stored procedure class must inherit from the **StoredProcedureBase** base class which exists in the **Dibware.StoredProcedureFramework** namespace of the framework. The **StoredProcedureBase** base class demands two type parameters; **TReturn** and **TParameters**. 
+To represent a Stored Procedure when using the StoredProcedureFramework we need to create a **P**lain **O**ld **C**LR **O**bject class for it. The stored procedure class must inherit from one of a predetermined number of base classes. These base classes all exists in the **Dibware.StoredProcedureFramework.Base** namespace of the framework. In most cases the class should inherit from the **StoredProcedureBase** base class, but three other base class *shortcuts* are also provided for convenience.
 
-The **TReturn** type parameter define the type that represents a single row in the result set. 
+#### Base Classes
+There are four base classes from which a stored procedure must be defined to inherit from.
+* StoredProcedureBase - for Stored Procedures with parameters and return types
+* NoParametersStoredProcedureBase - for Stored Procedures with return types but no parameters
+* NoReturnTypeStoredProcedureBase - for Stored procedures with parameters but no return types
+* NoParametersNoReturnTypeStoredProcedureBase - for Stored Procedures without parameters or returns types
+
+##### StoredProcedureBase
+The **StoredProcedureBase** base class is probably the most frequently used base class as it is for a stored procedure which takes parameters and also returns a *ResultSet*. This will be used for your *GetProductForId* type of stored procedures and when inherited from this class demands two *Type Parameters* to be defined; **TReturn** and **TParameters**.
+
+##### NoParametersStoredProcedureBase
+The **NoParametersStoredProcedureBase** base class is used for a stored procedure which does not have parameters but does return a *ResultSet*. This will be used for your *GetAllProducts* type of stored procedures and when inherited from this class demands one *Type Parameter* to be defined; **TReturn**.
+
+##### NoReturnTypeStoredProcedureBase
+The **NoReturnTypeStoredProcedureBase** base class is used for a stored procedure which does have one or more parameters but does not return a *ResultSet*. This will be used for your *DeleteProductById* type of stored procedures and when inherited from this class demands one *Type Parameter* to be defined; **TParameters**.
+
+#####NoParametersNoReturnTypeStoredProcedureBase
+The **NoParametersNoReturnTypeStoredProcedureBase** base class is used for a stored procedure which do not have any parameters and also do not return a *ResultSet*. This will be used for your *RunHouseKeepingBatch* type of stored procedures and when inherited from does not demand any *Type Parameters* to be defined.
+
+#### Type Parameters
+Typically when defining the stored procedure POCO class there will be a requirement to define one or both of the following *Type Parameters*. 
+* TReturn
+* TParameters
+
+##### TReturn
+The **TReturn** type parameter defines the type that represents *ResultSet* which is what will be returned from a stored procedure when it is executed. The *ResultSet* must contain one or more properties which are in effect *RecordSets* or lists of return types.
+
+##### TParameters
 The **TParameters** type parameter defines the type that represents the collection of parameters which the stored procedure requires.
 
-The class will also require one of three constructor signatures:
+#### Constructors
+The stored procedure POCO class will also require one of three constructor signatures:
 
-#### ctor(TParameters parameters) : base(parameters) {}
-The first constructor option just takes an argument of the type that is defined by the **TParameters** type parameter. This is the bare minimum needed to construct a stored procedure and can be used if the stored procedure has the same name as the class which represents it and if the stored procedure is owned by the **dbo** schema and custom attributes are not being used to set the schema and procedure names.
+##### ctor()
+The default constructor is only available for stored procedures which do not have parameters. This is the bare minimum needed to construct a stored procedure and can be used if the stored procedure has the same name as the class which represents it and if the stored procedure is owned by the **dbo** schema and custom attributes are not being used to set the schema and procedure names.
 
-#### ctor(string procedureName, TParameters parameters) : base(procedureName, parameters) {}
-The second constructor option takes a the procedure name as string as well as the object that represents the parameters. This constructor can be used of the stored procedure is owned by the **dbo** schema and custom attributes are not being used to set the schema.
+##### ctor(string procedureName) : base(procedureName) {}
+This constructor is is only available for stored procedures which do not have parameters, but takes the procedure name. This constructor can be used of the stored procedure is owned by the **dbo** schema but has name that differs from the name of the POCO class.
 
-####ctor(string schemaName, string procedureName, TParameters parameters) : base(schemaName, procedureName, parameters) {}
-The third constructor option takes a the schema name, the procedure name and the object that represents the parameters.
+##### ctor(string schemaName, string procedureName) : base(schemaName, procedureName) {}
+This constructor is is only available for stored procedures which do not have parameters but takes a the schema name, the procedure name and the object that represents the parameters. This constructor can be used to set the schema name and the procedure name.
 
+##### ctor(TParameters parameters) : base(parameters) {}
+This constructor is is only available for stored procedures which do have parameters. It takes an argument of the type that is defined by the **TParameters** type parameter. This is the bare minimum needed to construct a stored procedure and can be used if the stored procedure has the same name as the class which represents it and if the stored procedure is owned by the **dbo** schema and custom attributes are not being used to set the schema and procedure names.
+
+##### ctor(string procedureName, TParameters parameters) : base(procedureName, parameters) {}
+This constructor is is only available for stored procedures which do have parameters. This constructor can be used of the stored procedure is owned by the **dbo** schema but has name that differs from the name of the POCO class. It takes an argument of the type that is defined by the **TParameters** type parameter. It also takes a the procedure name as string as well as the object that represents the parameters. 
+
+##### ctor(string schemaName, string procedureName, TParameters parameters) : base(schemaName, procedureName, parameters) {}
+This constructor is is only available for stored procedures which do have parameters. This constructor can be used to set the schema name and the procedure name. It takes an argument of the type that is defined by the **TParameters** type parameter. It also takes a the schema name and procedure name as string as well as the object that represents the parameters.  
+
+
+**PLEASE NOT THIS DOCUMENT IS STILL BEING UPDATED FOLLOWING AN API CHANGE FOR MULTIPLE RECORDSETS!**
 
 ### The most basic type of stored procedure
 The most basic type of stored procedure is one that has no parameters and returns no result. for example a stored procedure that just perform an action like purging some history, but does not take a parameter as it loads information from a configuration table and performs its action based upon that. 
@@ -92,10 +131,21 @@ For this procedure we need to define a class that will represent a row of data i
         string Name { get; set; }
     }
 
-We now need to define a class which represents the stored procedure it self. First we will define the class the verbose way, in which we will define the return type **StoredProcedureWithoutParametersReturntype** in the **TReturn** type parameter and the lack of parameters for the stored procedure using the **NullStoredProcedureParameters** class in the **TParameters** type parameter.
+We need to to define a class that represnts the result set for the rpocedure. As Stroed procedures can return multiple recordsets we need the resultset will have one or more collections of return types. For this storedprocedure we need only one
+    internal class StoredProcedureWithoutParametersResultSet
+    {
+        public List<StoredProcedureWithoutParametersReturntype> RecordSet { get; set; }
+
+        public StoredProcedureWithoutParametersResultSet()
+        {
+            RecordSet = new List<StoredProcedureWithoutParametersReturntype>();
+        }
+    }
+
+We must ensure the RecordSet is instantiated before use. We now need to define a class which represents the stored procedure it self. First we will define the class the verbose way, in which we will define the return type **StoredProcedureWithoutParametersReturntype** in the **TReturn** type parameter and the lack of parameters for the stored procedure using the **NullStoredProcedureParameters** class in the **TParameters** type parameter.
 
     internal class StoredProcedureWithoutParameters
-        : StoredProcedureBase<StoredProcedureWithoutParametersReturntype, NullStoredProcedureParameters>
+        : StoredProcedureBase<StoredProcedureWithoutParametersResultSet, NullStoredProcedureParameters>
     {
         public StoredProcedureWithoutParameters()
             : base(new NullStoredProcedureParameters())
@@ -106,7 +156,7 @@ We now need to define a class which represents the stored procedure it self. Fir
 As this is a common stored procedure scenario the framework also contains another base class to make definition of this kind of stored procedure less verbose. This base class is the **NoParametersStoredProcedureBase**
 
     internal class StoredProcedureWithoutParameters
-        : NoParametersStoredProcedureBase<StoredProcedureWithoutParametersReturntype>
+        : NoParametersStoredProcedureBase<StoredProcedureWithoutParametersResultSet>
     {
     }
 
@@ -241,36 +291,4 @@ So reading down through the test we can see first we are setting up our expected
 The Context in this test inherits from an entity Framework **DbContext** so I can execute the stored procedure by calling **Context.ExecuteStoredProcedure(...)** passing in the instantiated stored procedure object. This will return a list of results, which in this case we know will be a single record so can use LinQ to provide the this.
 
 
-## Calling the Stored Procedures from Code using SqlConnectionExtensions
-In addition to using the DbContext extension methods we can also call stored procedures using SqlConnection extension methods. And example of calling a basic stored procedure using just a SqlConnection is shown below.
-
-        [TestMethod]
-        public void NormalStoredProcedure_WhenCalledOnSqlConnection_ReturnsCorrectValues()
-        {
-            // ARRANGE  
-            const int expectedId = 10;
-            const string expectedName = @"Dave";
-            const bool expectedActive = true;
-
-            var parameters = new NormalStoredProcedureParameters
-            {
-                Id = expectedId
-            };
-            List<NormalStoredProcedureReturnType> results;
-            var procedure = new NormalStoredProcedure(parameters);
-            var connectionString = ConfigurationManager.ConnectionStrings["IntegrationTestConnection"].ConnectionString;
-
-            // ACT
-            using (SqlConnection connection = new SqlConnection(connectionString))
-            {
-                connection.Open();
-                results = connection.ExecuteStoredProcedure(procedure);
-            }
-            var result = results.First();
-
-            // ASSERT
-            Assert.AreEqual(expectedId, result.Id);
-            Assert.AreEqual(expectedName, result.Name);
-            Assert.AreEqual(expectedActive, result.Active);
-        }
 ## TBC...
