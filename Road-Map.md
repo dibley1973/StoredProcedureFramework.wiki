@@ -7,10 +7,10 @@ The vision of the StoredProcedureFramwork is to provide a framework of .net code
 * Be able to represent a Stored procedure with a P.O.C.O **Done**
 * Be able to call the stored procedure **Done**
 * Be able to return results from stored procedure **Done**
-* Have integration tests that document how to use the framework
+* Have integration tests that document how to use the framework **WIP**
 * Handle Common DataTypes **Done**
 * Handle lesser used DataTypes
-* Handle multiple record sets
+* Handle multiple record sets **Done**
 
 ## Features
 * Ability to support P.O.C.O.s that represent stored procedures
