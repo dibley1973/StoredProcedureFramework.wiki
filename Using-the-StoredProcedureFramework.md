@@ -5,22 +5,22 @@
 ## TOC
 
 * Representing Stored Procedures in Code
- + General Rules
-  - Base Classes
-   * StoredProcedureBase
-   * NoParametersStoredProcedureBase
-   * NoReturnTypeStoredProcedureBase
-   * NoParametersNoReturnTypeStoredProcedureBase
-  - Type Parameters
-   * TReturn
-   * TParameters
-  - Constructors
-   * ctor()
-   * ctor(string procedureName) : base(procedureName) {}
-   * ctor(string schemaName, string procedureName) : base(schemaName, procedureName) {}
-   * ctor(TParameters parameters) : base(parameters) {}
-   * ctor(string procedureName, TParameters parameters) : base(procedureName, parameters) {}
-   * ctor(string schemaName, string procedureName, TParameters parameters) : base(schemaName, procedureName, parameters) {}
+ +  General Rules
+  -   Base Classes
+   *    StoredProcedureBase
+   *    NoParametersStoredProcedureBase
+   *    NoReturnTypeStoredProcedureBase
+   *    NoParametersNoReturnTypeStoredProcedureBase
+  -  Type Parameters
+   *   TReturn
+   *   TParameters
+  -  Constructors
+   *   ctor()
+   *   ctor(string procedureName)
+   *   ctor(string schemaName, string procedureName)
+   *   ctor(TParameters parameters)
+   *   ctor(string procedureName, TParameters parameters)
+   *   ctor(string schemaName, string procedureName, TParameters parameters)
 
 ## Representing Stored Procedures in Code
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
