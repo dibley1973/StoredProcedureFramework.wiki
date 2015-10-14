@@ -26,7 +26,7 @@
   + A Stored Procedure with Parameters but without a Return Type
   + A "Normal" Stored procedure
   + A Stored Procedure With Multiple RecordSets
-* Calling the Stored Procedures from Code using SqlConnection
+* [Calling the Stored Procedures from Code using SqlConnection](#calling-the-stored-procedures-from-code-using-sqlconnection)
 * [Calling the Stored Procedures from Code using DbContext](#calling-the-stored-procedures-from-code-using-dbcontext)
 
 ## Representing Stored Procedures in Code
