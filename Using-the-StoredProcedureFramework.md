@@ -5,16 +5,16 @@
 ## TOC
 
 * Representing Stored Procedures in Code
- * General Rules
-  * Base Classes
+ + General Rules
+  - Base Classes
    * StoredProcedureBase
    * NoParametersStoredProcedureBase
    * NoReturnTypeStoredProcedureBase
    * NoParametersNoReturnTypeStoredProcedureBase
-  * Type Parameters
+  - Type Parameters
    * TReturn
    * TParameters
-  * Constructors
+  - Constructors
    * ctor()
    * ctor(string procedureName) : base(procedureName) {}
    * ctor(string schemaName, string procedureName) : base(schemaName, procedureName) {}
