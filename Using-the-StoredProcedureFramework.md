@@ -2,6 +2,25 @@
 
 **PLEASE NOTE: THIS DOCUMENT IS STILL BEING UPDATED FOLLOWING AN API CHANGE FOR MULTIPLE RECORDSETS!**
 
+## TOC
+* Representing Stored Procedures in Code
+** General Rules
+*** Base Classes
+**** StoredProcedureBase
+**** NoParametersStoredProcedureBase
+**** NoReturnTypeStoredProcedureBase
+**** NoParametersNoReturnTypeStoredProcedureBase
+*** Type Parameters
+**** TReturn
+**** TParameters
+*** Constructors
+**** ctor()
+**** ctor(string procedureName) : base(procedureName) {}
+**** ctor(string schemaName, string procedureName) : base(schemaName, procedureName) {}
+**** ctor(TParameters parameters) : base(parameters) {}
+**** ctor(string procedureName, TParameters parameters) : base(procedureName, parameters) {}
+**** ctor(string schemaName, string procedureName, TParameters parameters) : base(schemaName, procedureName, parameters) {}
+
 ## Representing Stored Procedures in Code
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
 
@@ -524,7 +543,7 @@ Looking at the example calling code below we can see that once we have instantia
 
 We do not need to concern our selves with a *ReturnType* or *ResultSet* as the procedure returns no results.
 
-So now to move on to a stored procedure which takes parameters and returns results. For this we will use the *NormalStoredProcedure* class and associated parameters object, *ReturnType* and *ResultSet* which we defined earlier in the document...
+So now to move on to a stored procedure which takes parameters and returns results. For this we will use the *NormalStoredProcedure* class and associated parameters object, *ReturnType* and *ResultSet* which we [defined earlier in the document](#a-normal-stored-procedure)...
 
     /// <summary>
     /// Represents a "normal" stored procedure which has parameters and returns
@@ -595,7 +614,7 @@ We can see in the example test below that the first task is to instantiate the p
         Assert.AreEqual(expectedActive, result.Active);
     }
 
-Next up we will look at the calling code for a stored procedure which returns *Multiple RecordSets*. This is basically the same as the example above except when interorgating the *ResultSet* there are more RecordSets to drill into. We will stick with the example defined [earlier in the document](#a-stored-procedure-with-multiple-recordsets)
+Next up we will look at the calling code for a stored procedure which returns *Multiple RecordSets*. This is basically the same as the example above except when interrogating the *ResultSet* there are more RecordSets to drill into. We will stick with the example defined [earlier in the document](#a-stored-procedure-with-multiple-recordsets)
 
     [TestClass]
     public class MultipleRecordSetTests
