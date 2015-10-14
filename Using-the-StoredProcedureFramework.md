@@ -3,9 +3,10 @@
 **PLEASE NOTE: THIS DOCUMENT IS STILL BEING UPDATED FOLLOWING AN API CHANGE FOR MULTIPLE RECORDSETS!**
 
 ## TOC
+
 * Representing Stored Procedures in Code
-** General Rules
-*** Base Classes
+ * General Rules
+  * Base Classes
 **** StoredProcedureBase
 **** NoParametersStoredProcedureBase
 **** NoReturnTypeStoredProcedureBase
