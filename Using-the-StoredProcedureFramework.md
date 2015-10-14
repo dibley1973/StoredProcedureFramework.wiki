@@ -595,7 +595,7 @@ We can see in the example test below that the first task is to instantiate the p
         Assert.AreEqual(expectedActive, result.Active);
     }
 
-Next up we will look at the calling code for a stored procedure which returns *Multiple RecordSets*. This is basically the same as the example above except when interorgating the *ResultSet* there are more RecordSets to drill into. We will stick with the example defined [earlier in the document](### A-Stored-Procedure-With-Multiple-RecordSets)
+Next up we will look at the calling code for a stored procedure which returns *Multiple RecordSets*. This is basically the same as the example above except when interorgating the *ResultSet* there are more RecordSets to drill into. We will stick with the example defined [earlier in the document](#a-stored-procedure-with-multiple-recordsets)
 
     [TestClass]
     public class MultipleRecordSetTests
