@@ -27,7 +27,7 @@
   + A "Normal" Stored procedure
   + A Stored Procedure With Multiple RecordSets
 * Calling the Stored Procedures from Code using SqlConnection
-* [Calling the Stored Procedures from Code using DbContext](#calling-the-stored-procedures-from-code-using-DbContext)
+* [Calling the Stored Procedures from Code using DbContext](#calling-the-stored-procedures-from-code-using-dbcontext)
 
 ## Representing Stored Procedures in Code
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
