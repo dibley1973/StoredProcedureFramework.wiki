@@ -27,7 +27,7 @@
   + A "Normal" Stored procedure
   + A Stored Procedure With Multiple RecordSets
 * Calling the Stored Procedures from Code using SqlConnection
-* Calling the Stored Procedures from Code using DbContext
+* [Calling the Stored Procedures from Code using DbContext](#calling-the-stored-procedures-from-code-using-DbContext)
 
 ## Representing Stored Procedures in Code
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
@@ -622,7 +622,7 @@ We can see in the example test below that the first task is to instantiate the p
         Assert.AreEqual(expectedActive, result.Active);
     }
 
- ### Multiple RecordSet Stored Procedure
+### Multiple RecordSet Stored Procedure
     
 Next up we will look at the calling code for a stored procedure which returns *Multiple RecordSets*. This is basically the same as the example above except when interrogating the *ResultSet* there are more RecordSets to drill into. We will stick with the example defined [earlier in the document](#a-stored-procedure-with-multiple-recordsets)
 
