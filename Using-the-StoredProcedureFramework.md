@@ -21,6 +21,12 @@
       * ctor(TParameters parameters)
       * ctor(string procedureName, TParameters parameters)
       * ctor(string schemaName, string procedureName, TParameters parameters)
+  + The most basic type of stored procedure
+  + A Stored Procedure without Parameters
+  + A Stored Procedure with Parameters but without a Return Type
+  + A "Normal" Stored procedure
+  + A Stored Procedure With Multiple RecordSets
+* Calling the Stored Procedures from Code using SqlConnection
 
 ## Representing Stored Procedures in Code
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
@@ -240,7 +246,7 @@ You will notice that we have to define the **TReturn** type parameter as **NullS
 
 This now brings us on nicely to what I call the "normal" and probably the most common type of stored procedure; one that takes parameters and returns a result set.
 
-### A "Normal" Stored procedure ###
+### A "Normal" Stored procedure
 This represents what I consider to be the bread-and-butter of stored procedures; a procedure that has only input parameters, no output parameters, and returns a single result set. It might be the "GetMeSomethingById" type of stored procedure. So taking the stored procedure below...
 
     CREATE PROCEDURE dbo.NormalStoredProcedure
@@ -615,6 +621,8 @@ We can see in the example test below that the first task is to instantiate the p
         Assert.AreEqual(expectedActive, result.Active);
     }
 
+ ### Multiple RecordSet Stored Procedure
+    
 Next up we will look at the calling code for a stored procedure which returns *Multiple RecordSets*. This is basically the same as the example above except when interrogating the *ResultSet* there are more RecordSets to drill into. We will stick with the example defined [earlier in the document](#a-stored-procedure-with-multiple-recordsets)
 
     [TestClass]
