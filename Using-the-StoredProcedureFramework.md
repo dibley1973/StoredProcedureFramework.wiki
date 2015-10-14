@@ -7,22 +7,20 @@
 * Representing Stored Procedures in Code
   +  General Rules
     -   Base Classes
-      *    StoredProcedureBase
-      *    NoParametersStoredProcedureBase
+      * StoredProcedureBase
+      * NoParametersStoredProcedureBase
       * NoReturnTypeStoredProcedureBase
       * NoParametersNoReturnTypeStoredProcedureBase
-  -  Type Parameters
-   *   TReturn
-   *   TParameters
-  -  Constructors
-   *   ctor()
-   *   ctor(string procedureName)
-   *   ctor(string schemaName, string procedureName)
-   *   ctor(TParameters parameters)
-   *   ctor(string procedureName, TParameters parameters)
-   *   ctor(string schemaName, string procedureName, TParameters parameters)
-
-(Please note: I have given up trying to get the table of contents nested listing correct using MD!)
+    - Type Parameters
+      * TReturn
+      * TParameters
+    - Constructors
+      * ctor()
+      * ctor(string procedureName)
+      * ctor(string schemaName, string procedureName)
+      * ctor(TParameters parameters)
+      * ctor(string procedureName, TParameters parameters)
+      * ctor(string schemaName, string procedureName, TParameters parameters)
 
 ## Representing Stored Procedures in Code
 (All code examples can be found in the **Examples** folder of the **Dibware.StoredProcedureFramework.Tests** project
