@@ -467,7 +467,7 @@ Table Value Parameters was introduced in to SQL Server in SQL Server 2008. This 
 
 ... which uses the table User Defined Type...
 
-CREATE TYPE [app].[CompanyTableType] AS TABLE (
+    CREATE TYPE [app].[CompanyTableType] AS TABLE (
     [TenantId]    INT            NOT NULL,
     [IsActive]    BIT            NOT NULL,
     [CompanyName] NVARCHAR (100) NULL);
