@@ -36,7 +36,7 @@ There will then be two database projects
   + A Stored Procedure without Parameters
   + A Stored Procedure with Parameters but without a Return Type
   + A "Normal" Stored procedure
-  + [A Stored Procedure With Multiple RecordSets]  (###a-stored-procedure-with-multiple-recordsets)
+  + [A Stored Procedure With Multiple RecordSets]  (#a-stored-procedure-with-multiple-recordsets)
   + [A Stored Procedure with Table Value Parameters] (#a-stored-procedure-with-table-value-parameters)
 * [Calling the Stored Procedures from Code using SqlConnection](#calling-the-stored-procedures-from-code-using-sqlconnection)
 * [Calling the Stored Procedures from Code using DbContext](#calling-the-stored-procedures-from-code-using-dbcontext)
@@ -679,9 +679,9 @@ First we create a new list of the table type object and populate this list with 
 
 Now we have created classes to represent the most common types of stored procedures lets now look at how we go about calling these procedures.
 
-### WORK IN PROGRESS BELOW ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-### WORK IN PROGRESS BELOW ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-### WORK IN PROGRESS BELOW ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### WORK IN PROGRESS BELOW ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### WORK IN PROGRESS BELOW ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+### WORK IN PROGRESS BELOW ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 
