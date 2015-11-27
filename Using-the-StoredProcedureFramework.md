@@ -24,7 +24,7 @@ The purpose of this document is to describe how to use the Stored Procedure Fram
   + [The most basic type of stored procedure] (#the-most-basic-type-of-stored-procedure)
   + [A Stored Procedure without Parameters] (#a-stored-procedure-without-parameters)
   + [A Stored Procedure with Parameters but without a Return Type] (#a-stored-procedure-with-parameters-but-without-a-return-type)
-  + [A "Normal" Stored procedure](#a-"normal"-stored-procedure)
+  + [A "Normal" Stored procedure](#a-normal-stored-procedure)
   + [A Stored Procedure With Multiple RecordSets]  (#a-stored-procedure-with-multiple-recordsets)
   + [A Stored Procedure with Table Value Parameters] (#a-stored-procedure-with-table-value-parameters)
 * [Calling the Stored Procedures from Code] (#calling-the-stored-procedures-from-code)
