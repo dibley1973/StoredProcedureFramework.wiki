@@ -368,7 +368,7 @@ So again we need a class which represents all of our parameters, and for this st
         public int TenantId { get; set; }
     }
 
-Once the parameters class is defined we need to create a class that represents the row from our the first and only RecordSet that we will return. We will use the `CompanyDto` so it can be passed to another layer as a data transfer object if need be.
+Once the parameters class is defined we need to create a class that represents the row from the first (_and only_) RecordSet that we will return. We will use the `CompanyDto` so it can be passed to another layer as a data transfer object if need be.
 
     /// <summary>
     /// Encapsulates company data
